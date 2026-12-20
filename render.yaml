@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: jyotishai-app
+    runtime: docker
+    plan: free
+    envVars:
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: LLM_MODEL
+        value: google/gemma-4-26b-a4b-it:free
+      - key: DEBUG
+        value: "false"
+      - key: FREE_CHAT_LIMIT
+        value: "-1"
+      - key: CORS_ORIGINS
+        value: '["*"]'

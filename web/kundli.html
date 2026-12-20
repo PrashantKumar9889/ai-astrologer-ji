@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Astrologer JI - Vedic Kundli Generator</title>
+  <meta name="description" content="Generate your complete Vedic Kundli birth chart with planetary positions, Nakshatra, Dasha, and Numerology report.">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔱</text></svg>">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/" class="navbar-brand">
+      <div class="navbar-logo">🔱</div>
+      <div>
+        <span class="navbar-title">AI Astrologer JI</span>
+        <span class="navbar-tagline devanagari">ज्योतिष + AI</span>
+      </div>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="/kundli-app" class="nav-link active">Kundli</a></li>
+      <li><a href="/chat-app" class="nav-link">AI Chat</a></li>
+    </ul>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="langEnBtn" onclick="setKundliLang('en')">EN</button>
+        <button class="lang-btn" id="langHiBtn" onclick="setKundliLang('hi')">हिं</button>
+      </div>
+    </div>
+  </nav>
+
+  <div style="padding-top:72px;max-width:1100px;margin:0 auto;padding-left:20px;padding-right:20px;position:relative;z-index:1;">
+    
+    <!-- Page Header -->
+    <div style="text-align:center;padding:48px 0 32px;">
+      <span style="font-size:48px;">🌐</span>
+      <h1 class="section-title" style="margin-top:12px;" id="pageTitle">Vedic Kundli Generator</h1>
+      <p class="section-subtitle devanagari" id="pageSubtitle">जन्म कुंडली · नक्षत्र · दशा · अंकशास्त्र</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:32px;" id="mainGrid">
+      
+      <!-- Left: Birth Details Form -->
+      <div>
+        <div class="glass-card gold-border" style="padding:32px;">
+          <h2 style="font-family:var(--font-heading);color:var(--gold);font-size:18px;margin-bottom:24px;">
+            📋 <span id="formTitle">Birth Details</span>
+          </h2>
+          
+          <!-- Tabs -->
+          <div class="tabs">
+            <button class="tab-btn active" id="tab-kundli" onclick="switchTab('kundli')">🌐 Kundli</button>
+            <button class="tab-btn" id="tab-num" onclick="switchTab('numerology')">🔢 Numerology</button>
+            <button class="tab-btn" id="tab-both" onclick="switchTab('both')">✨ Both</button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" id="nameLbl">Full Name</label>
+            <input type="text" class="form-input" id="birthName" placeholder="Enter full name">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" id="dateLbl">Birth Date</label>
+              <input type="date" class="form-input" id="birthDate">
+            </div>
+            <div class="form-group" id="timeGroup">
+              <label class="form-label" id="timeLbl">Birth Time</label>
+              <input type="time" class="form-input" id="birthTime" value="12:00">
+            </div>
+          </div>
+          
+          <div class="form-group" id="placeGroup">
+            <label class="form-label" id="placeLbl">Birth City / Place</label>
+            <input type="text" class="form-input" id="birthPlace" 
+              placeholder="e.g. Mumbai, Delhi, Varanasi"
+              oninput="searchCities(this.value)">
+            <div id="citySuggestionsK" style="display:none;background:var(--deep-indigo);border:1px solid var(--glass-border);border-radius:8px;margin-top:4px;max-height:200px;overflow-y:auto;z-index:10;position:relative;"></div>
+          </div>
+          
+          <div class="form-row" id="coordsGroupK" style="display:none;">
+            <div class="form-group">
+              <label class="form-label">Latitude</label>
+              <input type="number" class="form-input" id="birthLat" step="0.0001" placeholder="28.6139">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Longitude</label>
+              <input type="number" class="form-input" id="birthLon" step="0.0001" placeholder="77.2090">
+            </div>
+          </div>
+
+          <div class="form-group" id="tzGroup">
+            <label class="form-label">Timezone Offset</label>
+            <select class="form-input" id="tzOffset">
+              <option value="5.5">IST +5:30 (India)</option>
+              <option value="0">UTC +0:00</option>
+              <option value="1">CET +1:00</option>
+              <option value="5">PKT +5:00</option>
+              <option value="5.75">NPT +5:45 (Nepal)</option>
+              <option value="6">BST +6:00 (Bangladesh)</option>
+              <option value="-5">EST -5:00</option>
+              <option value="-8">PST -8:00</option>
+              <option value="8">CST +8:00 (China)</option>
+            </select>
+          </div>
+
+          <button class="btn btn-gold" style="width:100%;justify-content:center;padding:14px;" 
+            onclick="generateReport()" id="generateBtn">
+            🌟 Generate Reading
+          </button>
+          
+          <div style="text-align:center;margin-top:16px;">
+            <p style="font-size:12px;color:var(--text-muted);">
+              ⚡ PyEphem / optional Swiss Ephemeris · Lahiri Ayanamsa
+            </p>
+          </div>
+        </div>
+
+        <!-- Popular Cities Quick Select -->
+        <div class="glass-card" style="padding:20px;margin-top:16px;">
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;">Popular Indian Cities</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button class="btn btn-ghost" style="padding:4px 12px;font-size:12px;" onclick="setCity('Delhi',28.6139,77.2090)">Delhi</button>
+            <button class="btn btn-ghost" style="padding:4px 12px;font-size:12px;" onclick="setCity('Mumbai',19.0760,72.8777)">Mumbai</button>
+            <button class="btn btn-ghost" style="padding:4px 12px;font-size:12px;" onclick="setCity('Bengaluru',12.9716,77.5946)">Bengaluru</button>
+            <button class="btn btn-ghost" style="padding:4px 12px;font-size:12px;" onclick="setCity('Varanasi',25.3176,82.9739)">Varanasi</button>
+            <button class="btn btn-ghost" style="padding:4px 12px;font-size:12px;" onclick="setCity('Kolkata',22.5726,88.3639)">Kolkata</button>
+            <button class="btn btn-ghost" style="padding:4px 12px;font-size:12px;" onclick="setCity('Chennai',13.0827,80.2707)">Chennai</button>
+            <button class="btn btn-ghost" style="padding:4px 12px;font-size:12px;" onclick="setCity('Pune',18.5204,73.8567)">Pune</button>
+            <button class="btn btn-ghost" style="padding:4px 12px;font-size:12px;" onclick="setCity('Jaipur',26.9124,75.7873)">Jaipur</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Results -->
+      <div id="resultsPanel">
+        <!-- Placeholder -->
+        <div class="glass-card gold-border" style="padding:48px;text-align:center;">
+          <div style="font-size:80px;margin-bottom:16px;opacity:0.5;animation:rotate-slow 30s linear infinite;display:inline-block;">🌐</div>
+          <h3 style="font-family:var(--font-heading);color:var(--gold);margin-bottom:12px;">Your Cosmic Blueprint</h3>
+          <p style="color:var(--text-muted);line-height:1.7;">
+            Fill in your birth details and click <strong style="color:var(--gold-light);">Generate Reading</strong> to see your complete Vedic Kundli, Nakshatra, Dasha, and Numerology report.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:60px;"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/kundli.js"></script>
+</body>
+</html>

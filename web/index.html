@@ -1,0 +1,267 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Astrologer JI - AI Vedic Astrology & Numerology Chatbot</title>
+  <meta name="description" content="AI Astrologer JI - Your personal AI-powered Vedic astrologer. Get Kundli analysis, Numerology readings, and personalized guidance in Hindi & English.">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔱</text></svg>">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/" class="navbar-brand">
+      <div class="navbar-logo">🔱</div>
+      <div>
+        <span class="navbar-title">AI Astrologer JI</span>
+        <span class="navbar-tagline devanagari">ज्योतिष + AI</span>
+      </div>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="/" class="nav-link active">Home</a></li>
+      <li><a href="/kundli-app" class="nav-link">Kundli</a></li>
+      <li><a href="/kundli-app" class="nav-link">AI Chat</a></li>
+      <li><a href="#panchang" class="nav-link">Panchang</a></li>
+    </ul>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('en', event)">EN</button>
+        <button class="lang-btn" onclick="setLang('hi', event)">हिं</button>
+      </div>
+      <a href="/kundli-app" class="btn btn-gold" id="startBtn">Free Unlimited Chat ✨</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-mandala"></div>
+    <div style="position:relative;z-index:2;">
+      <span class="hero-om">ॐ</span>
+      <h1 class="hero-title" id="heroTitle">AI Astrologer JI</h1>
+      <p class="hero-subtitle-hi" id="heroSubtitle">आपका व्यक्तिगत AI ज्योतिष सलाहकार</p>
+      <p class="hero-desc" id="heroDesc">
+        Discover your cosmic destiny with ancient Vedic wisdom powered by modern AI.
+        Get personalized Kundli readings, Numerology insights, and daily guidance — in Hindi or English.
+      </p>
+      <div class="hero-cta">
+        <a href="/kundli-app" class="btn btn-gold" id="heroBtn1">🌟 Generate Kundli</a>
+        <a href="/kundli-app" class="btn btn-glass" id="heroBtn2">💬 Chat with Astrologer</a>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <span class="badge badge-gold">✨ Free & Unlimited by Default</span>
+        <span class="badge badge-saffron">🪐 Vedic + Numerology</span>
+        <span class="badge badge-pink">🌐 Hindi & English</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Panchang -->
+  <section class="section" id="panchang">
+    <div class="divider">🌸</div>
+    <h2 class="section-title" id="panchangTitle">Today's Panchang</h2>
+    <p class="section-subtitle devanagari" id="panchangSub">आज का पंचांग</p>
+    <div class="glass-card gold-border" style="padding:32px;" id="panchangCard">
+      <div class="panchang-grid" id="panchangGrid">
+        <div style="text-align:center;padding:40px;color:var(--text-muted);">
+          <div style="font-size:32px;margin-bottom:12px;">🪐</div>
+          Loading Panchang...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section fade-in">
+    <div class="divider">✨</div>
+    <h2 class="section-title">Divine Features</h2>
+    <p class="section-subtitle">Everything you need for your cosmic journey</p>
+    <div class="features-grid">
+      <a href="/kundli-app" class="feature-card glass-card gold-border" style="text-decoration:none;display:block;">
+        <span class="feature-icon">🌐</span>
+        <h3 class="feature-title">Vedic Kundli</h3>
+        <p class="feature-desc">Generate your birth chart with planetary positions, Lagna, Nakshatra, and Vimshottari Dasha using PyEphem or optional Swiss Ephemeris.</p>
+      </a>
+      <a href="/kundli-app" class="feature-card glass-card gold-border" style="text-decoration:none;display:block;">
+        <span class="feature-icon">🤖</span>
+        <h3 class="feature-title">AI Jyotishi</h3>
+        <p class="feature-desc">Chat with our AI astrologer that understands your Kundli and Numerology. Ask anything — career, love, health, remedies. Available in Hindi & English.</p>
+      </a>
+      <div class="feature-card glass-card gold-border">
+        <span class="feature-icon">🔢</span>
+        <h3 class="feature-title">Numerology</h3>
+        <p class="feature-desc">Discover your Life Path, Destiny, Soul Urge, and Personality numbers. Uncover lucky colors, gemstones, and karmic patterns from your name and birth date.</p>
+      </div>
+      <div class="feature-card glass-card gold-border">
+        <span class="feature-icon">📅</span>
+        <h3 class="feature-title">Daily Panchang</h3>
+        <p class="feature-desc">Check Tithi, Nakshatra, Yoga, Karana, and Vara every day. Plan auspicious activities according to the Hindu almanac tradition.</p>
+      </div>
+      <div class="feature-card glass-card gold-border">
+        <span class="feature-icon">💎</span>
+        <h3 class="feature-title">Remedies</h3>
+        <p class="feature-desc">Get personalized remedies — mantras, gemstones, fasting days, charity suggestions — based on your planetary positions and current dasha.</p>
+      </div>
+      <div class="feature-card glass-card gold-border">
+        <span class="feature-icon">🌙</span>
+        <h3 class="feature-title">Moon Sign Guide</h3>
+        <p class="feature-desc">Understand your Rashi, emotional nature, and monthly moon transits. Get daily guidance based on Chandra position.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section fade-in">
+    <div class="divider">🔱</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-subtitle">Three simple steps to cosmic wisdom</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;text-align:center;">
+      <div class="glass-card" style="padding:32px;">
+        <div style="font-size:48px;margin-bottom:16px;">📋</div>
+        <div style="font-family:var(--font-heading);color:var(--gold);font-size:36px;margin-bottom:8px;">01</div>
+        <h3 style="color:var(--gold-light);margin-bottom:8px;font-size:16px;">Enter Birth Details</h3>
+        <p style="color:var(--text-muted);font-size:13px;">Provide your name, birth date, time, and place to generate your precise Vedic chart.</p>
+      </div>
+      <div class="glass-card" style="padding:32px;">
+        <div style="font-size:48px;margin-bottom:16px;">🌟</div>
+        <div style="font-family:var(--font-heading);color:var(--gold);font-size:36px;margin-bottom:8px;">02</div>
+        <h3 style="color:var(--gold-light);margin-bottom:8px;font-size:16px;">Get Your Reading</h3>
+        <p style="color:var(--text-muted);font-size:13px;">Our engine calculates your Kundli using PyEphem (or optional Swiss Ephemeris) with Lahiri Ayanamsa.</p>
+      </div>
+      <div class="glass-card" style="padding:32px;">
+        <div style="font-size:48px;margin-bottom:16px;">💬</div>
+        <div style="font-family:var(--font-heading);color:var(--gold);font-size:36px;margin-bottom:8px;">03</div>
+        <h3 style="color:var(--gold-light);margin-bottom:8px;font-size:16px;">Ask the AI Jyotishi</h3>
+        <p style="color:var(--text-muted);font-size:13px;">Chat with our AI that knows your chart. Ask about career, relationships, health, remedies in any language.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Freemium Info -->
+  <section class="section fade-in">
+    <div class="divider">💛</div>
+    <div class="glass-card gold-border" style="padding:48px 32px;text-align:center;max-width:700px;margin:0 auto;">
+      <div style="font-size:48px;margin-bottom:16px;">🪐</div>
+      <h2 style="font-family:var(--font-heading);font-size:28px;background:var(--gold-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;">Free & Unlimited by Default</h2>
+      <p style="color:var(--text-muted);margin-bottom:32px;line-height:1.8;">
+        Enjoy <strong style="color:var(--gold);">unlimited AI astrology consultations</strong> — no subscription required.<br>
+        Full Kundli generation, Numerology reports, and Daily Panchang are <strong style="color:var(--gold);">completely free for everyone</strong>.
+      </p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <div style="padding:20px 24px;background:rgba(255,215,0,0.08);border-radius:16px;border:1px solid rgba(255,215,0,0.2);min-width:160px;">
+          <div style="color:var(--gold);font-size:28px;font-family:var(--font-heading);font-weight:700;">Unlimited</div>
+          <div style="color:var(--text-muted);font-size:13px;margin-top:4px;">AI Astrologer Chat<br>Hindi & English</div>
+        </div>
+        <div style="padding:20px 24px;background:rgba(255,111,0,0.1);border-radius:16px;border:1px solid rgba(255,111,0,0.3);min-width:160px;">
+          <div style="color:var(--saffron-light);font-size:28px;font-family:var(--font-heading);font-weight:700;">Complete</div>
+          <div style="color:var(--text-muted);font-size:13px;margin-top:4px;">Kundli + Dashas<br>Numerology & Remedies</div>
+        </div>
+      </div>
+      <a href="/kundli-app" class="btn btn-gold" style="margin-top:24px;font-size:16px;">Start Chatting Now ✨</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span class="om">🔱</span>
+    <p class="devanagari" style="margin-bottom:8px;color:var(--saffron-light);">सर्वे भवन्तु सुखिनः · सर्वे सन्तु निरामयाः</p>
+    <p>AI Astrologer JI · Vedic Astrology & Numerology · Made with 🙏 in India</p>
+    <p style="margin-top:4px;">Hindi & English · Free Unlimited AI Chat</p>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-card glass-card gold-border">
+      <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+      <div style="text-align:center;margin-bottom:24px;">
+        <div style="font-size:40px;margin-bottom:12px;">🔱</div>
+        <h2 style="font-family:var(--font-heading);background:var(--gold-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Welcome Back</h2>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="loginEmail" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" id="loginPassword" placeholder="••••••••">
+      </div>
+      <button class="btn btn-gold" style="width:100%" onclick="login()">Login 🌟</button>
+      <p style="text-align:center;margin-top:16px;color:var(--text-muted);font-size:13px;">
+        No account? <a href="#" onclick="guestMode()" style="color:var(--gold);">Continue as Guest</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    // Load Panchang on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPanchang();
+      initScrollAnimations();
+    });
+
+    async function loadPanchang() {
+      try {
+        const resp = await fetch('/api/v1/astrology/daily-panchang');
+        if (!resp.ok) throw new Error('Failed');
+        const data = await resp.json();
+        
+        const grid = document.getElementById('panchangGrid');
+        const items = [
+          { label: 'Vara / Day', value: data.vara },
+          { label: 'Tithi', value: `${data.tithi.paksha} ${data.tithi.name}`, sub: `#${data.tithi.number}` },
+          { label: 'Nakshatra', value: data.nakshatra.name, sub: data.nakshatra.lord + ' lord' },
+          { label: 'Yoga', value: data.yoga },
+          { label: 'Karana', value: data.karana },
+          { label: 'Sun Rashi', value: data.sun_rashi },
+          { label: 'Moon Rashi', value: data.moon_rashi, sub: data.moon_rashi_hi },
+        ];
+
+        grid.innerHTML = items.map(item => `
+          <div class="panchang-item">
+            <div class="panchang-label">${escapeHTML(item.label)}</div>
+            <div class="panchang-value">${escapeHTML(item.value)}</div>
+            ${item.sub ? `<div class="panchang-value-hi">${escapeHTML(item.sub)}</div>` : ''}
+          </div>
+        `).join('');
+      } catch (e) {
+        document.getElementById('panchangGrid').innerHTML = `
+          <div style="text-align:center;padding:20px;color:var(--text-muted);">
+            Could not load Panchang. Make sure the backend is running.
+          </div>`;
+      }
+    }
+
+    function initScrollAnimations() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) e.target.classList.add('visible');
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function setLang(lang, clickEvent) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      clickEvent.currentTarget.classList.add('active');
+      const isHi = lang === 'hi';
+      document.getElementById('heroTitle').textContent = isHi ? 'AI एस्ट्रोलॉजर जी' : 'AI Astrologer JI';
+      document.getElementById('startBtn').textContent = isHi ? 'मुफ़्त असीमित चैट ✨' : 'Free Unlimited Chat ✨';
+      document.getElementById('heroSubtitle').textContent = isHi ? 'आपका व्यक्तिगत AI ज्योतिष सलाहकार' : 'Your Personal AI Vedic Astrologer';
+      document.getElementById('heroDesc').textContent = isHi
+        ? 'प्राचीन वैदिक ज्ञान और आधुनिक AI से अपनी कुंडली, अंकशास्त्र और दैनिक मार्गदर्शन पाएं।'
+        : 'Discover your cosmic destiny with ancient Vedic wisdom powered by modern AI. Get personalized Kundli readings, Numerology insights, and daily guidance.';
+      document.getElementById('heroBtn1').textContent = isHi ? '🌟 कुंडली बनाएं' : '🌟 Generate Kundli';
+      document.getElementById('heroBtn2').textContent = isHi ? '💬 ज्योतिषी से बात करें' : '💬 Chat with Astrologer';
+      document.getElementById('panchangTitle').textContent = isHi ? 'आज का पंचांग' : "Today's Panchang";
+      localStorage.setItem('jyotish_lang', lang);
+    }
+  </script>
+</body>
+</html>

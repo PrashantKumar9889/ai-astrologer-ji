@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Astrologer JI - AI Vedic Astrologer Chat</title>
+  <meta name="description" content="Chat with AI Astrologer JI - your personal AI Vedic astrologer. Get personalized readings in Hindi and English.">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔱</text></svg>">
+  <script>
+    (function () {
+      try {
+        var k = JSON.parse(localStorage.getItem('jyotish_kundli') || 'null');
+        if (!k || !k.birth_date || !k.birth_time || (!k.birth_place && !k.birth_lat)) {
+          window.location.replace('/kundli-app');
+        }
+      } catch (e) {
+        window.location.replace('/kundli-app');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/" class="navbar-brand">
+      <div class="navbar-logo">🔱</div>
+      <div>
+        <span class="navbar-title">AI Astrologer JI</span>
+        <span class="navbar-tagline devanagari">ज्योतिष + AI</span>
+      </div>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="/kundli-app" class="nav-link">Kundli</a></li>
+      <li><a href="/chat-app" class="nav-link active">AI Chat</a></li>
+    </ul>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="langEnBtn" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn" id="langHiBtn" onclick="setLanguage('hi')">हिं</button>
+      </div>
+      <span class="badge badge-saffron" id="chatCounter">✨ Free Unlimited</span>
+    </div>
+  </nav>
+
+  <!-- Chat Layout -->
+  <div class="chat-container">
+    <!-- Sidebar -->
+    <div class="chat-sidebar">
+      <div style="margin-bottom:16px;">
+        <p style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;">Context</p>
+        <button class="btn btn-glass" style="width:100%;justify-content:center;margin-bottom:8px;" onclick="openKundliContext()">
+          🌐 Load Kundli
+        </button>
+        <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openNumerologyContext()">
+          🔢 Load Numerology
+        </button>
+      </div>
+
+      <div id="loadedContextBadge" style="display:none;margin-bottom:16px;">
+        <div style="background:rgba(255,111,0,0.1);border:1px solid rgba(255,111,0,0.3);border-radius:8px;padding:10px;">
+          <p style="font-size:11px;color:var(--saffron-light);margin-bottom:4px;">Context Loaded ✓</p>
+          <p style="font-size:12px;color:var(--star-white);" id="contextName">-</p>
+        </div>
+      </div>
+
+      <div style="margin-bottom:16px;">
+        <p style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;">Quick Questions</p>
+        <div id="quickQuestions" style="display:flex;flex-direction:column;gap:6px;">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Chat Area -->
+    <div class="chat-main">
+      <!-- Chat Header -->
+      <div style="padding:16px 24px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;gap:12px;">
+        <div style="width:40px;height:40px;background:var(--saffron-gradient);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 15px rgba(255,111,0,0.4);">🔱</div>
+        <div>
+          <div style="font-family:var(--font-heading);color:var(--gold);font-size:16px;">AI Astrologer JI</div>
+          <div style="font-size:12px;color:var(--text-muted);" id="aiStatus">AI Jyotishi · Ready to guide you</div>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:8px;">
+          <button class="btn btn-ghost" style="padding:8px 12px;font-size:12px;" onclick="clearChat()">🗑 Clear</button>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="messages-area" id="messagesArea">
+        <!-- Welcome message -->
+        <div class="message assistant">
+          <div class="message-avatar">🔱</div>
+          <div class="message-bubble">
+            <strong style="color:var(--gold);">Namaste! 🙏</strong><br><br>
+            I am <strong>AI Astrologer JI</strong>, your personal AI Vedic astrologer and numerologist.<br><br>
+            I can help you with:
+            <ul style="margin-top:8px;padding-left:16px;color:var(--text-muted);">
+              <li>Interpreting your Kundli (birth chart)</li>
+              <li>Numerology readings and life path analysis</li>
+              <li>Career, love, and life guidance</li>
+              <li>Planetary remedies (mantras, gemstones)</li>
+              <li>Daily horoscope and panchang</li>
+            </ul>
+            <br>Load your Kundli from the sidebar for a <strong style="color:var(--saffron-light);">personalized reading</strong>, or ask me anything!<br><br>
+            <em style="color:var(--text-muted);font-size:13px;"><span id="freeChatInfo" style="color:var(--gold);">✨ Free & Unlimited Consultations</span></em>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="chat-input-area">
+        <textarea
+          class="chat-input"
+          id="chatInput"
+          placeholder="Ask your question... (e.g. What does my Moon sign say about my career?)"
+          rows="1"
+          onkeydown="handleEnter(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send message">
+          ➤
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kundli Context Modal -->
+  <div class="modal-overlay" id="kundliContextModal">
+    <div class="modal-card glass-card gold-border" style="max-width:500px;">
+      <button class="modal-close" onclick="closeModal('kundliContextModal')">✕</button>
+      <h2 style="font-family:var(--font-heading);color:var(--gold);margin-bottom:20px;">🌐 Load Kundli for Context</h2>
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:20px;">Enter your birth details to generate a Kundli. The AI will use this data to give you personalized answers.</p>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-input" id="ctxName" placeholder="Your full name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Birth Date</label>
+          <input type="date" class="form-input" id="ctxDate">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Birth Time</label>
+          <input type="time" class="form-input" id="ctxTime">
+        </div>
+      </div>
+      <div class="form-group" style="position:relative;">
+        <label class="form-label">Birth City / Place</label>
+        <input type="text" class="form-input" id="ctxCity" placeholder="e.g. Mumbai, Delhi, New York" autocomplete="off" oninput="searchCities(this.value, 'ctxCity', 'citySuggestions', 'ctxLat', 'ctxLon')">
+        <div id="citySuggestions" style="display:none;background:var(--deep-indigo);border:1px solid var(--glass-border);border-radius:8px;margin-top:4px;max-height:200px;overflow-y:auto;z-index:20;position:relative;"></div>
+      </div>
+      <div class="form-row" style="display:none;" id="coordsRow">
+        <div class="form-group">
+          <label class="form-label">Latitude</label>
+          <input type="number" class="form-input" id="ctxLat" step="0.0001">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Longitude</label>
+          <input type="number" class="form-input" id="ctxLon" step="0.0001">
+        </div>
+      </div>
+      <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="loadKundliContext()">
+        🌟 Generate & Load Kundli
+      </button>
+    </div>
+  </div>
+
+  <!-- Numerology Context Modal -->
+  <div class="modal-overlay" id="numContextModal">
+    <div class="modal-card glass-card gold-border">
+      <button class="modal-close" onclick="closeModal('numContextModal')">✕</button>
+      <h2 style="font-family:var(--font-heading);color:var(--gold);margin-bottom:20px;">🔢 Load Numerology Context</h2>
+      <div class="form-group">
+        <label class="form-label">Full Name (as per birth certificate)</label>
+        <input type="text" class="form-input" id="numName" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Birth Date</label>
+        <input type="date" class="form-input" id="numDate">
+      </div>
+      <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="loadNumerologyContext()">
+        🔢 Calculate & Load Numerology
+      </button>
+    </div>
+  </div>
+
+  <!-- Subscribe Modal -->
+  <div class="modal-overlay" id="subscribeModal">
+    <div class="modal-card glass-card gold-border" style="text-align:center;">
+      <button class="modal-close" onclick="closeModal('subscribeModal')">✕</button>
+      <div style="font-size:48px;margin-bottom:16px;">🌟</div>
+      <h2 style="font-family:var(--font-heading);background:var(--gold-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;">Unlock AI Astrologer JI Premium</h2>
+      <p style="color:var(--text-muted);margin-bottom:24px;">Get unlimited AI astrology consultations, deeper readings, and priority access.</p>
+      <div style="background:rgba(255,111,0,0.1);border:1px solid rgba(255,111,0,0.3);border-radius:12px;padding:20px;margin-bottom:24px;">
+        <div style="color:var(--saffron-light);font-size:32px;font-weight:700;">₹99 / month</div>
+        <div style="color:var(--text-muted);font-size:13px;margin-top:4px;">Unlimited chat · All features · Cancel anytime</div>
+      </div>
+      <p style="color:var(--text-muted);font-size:13px;">Payment gateway coming soon. Contact us for early access.</p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/chat.js"></script>
+</body>
+</html>
