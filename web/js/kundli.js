@@ -224,7 +224,7 @@ function renderKundli(data) {
           const nak = isHi ? data.nakshatra_hi : data.nakshatra;
           return `
             <div class="planet-card">
-              <div style="font-size:20px;margin-bottom:4px;">${icon}</div>
+              <div class="planet-icon" style="font-size:20px;margin-bottom:4px;">${icon}</div>
               <div class="planet-name">${escapeHTML(planet)}</div>
               <div class="planet-rashi">${escapeHTML(rashi)}</div>
               <div class="planet-deg">${escapeHTML(data.degree)}°</div>

@@ -260,7 +260,7 @@ function addMessage(role, content) {
     area.appendChild(div);
   } else {
     div.className = `message ${role}`;
-    const avatar = role === 'user' ? '👤' : '🔱';
+    const avatar = role === 'user' ? '👤' : '<img src="/static/images/pandit_icon.png" alt="AI Astrologer JI" class="pandit-avatar">';
     div.innerHTML = `
       <div class="message-avatar">${avatar}</div>
       <div class="message-bubble">${formatMarkdown(content)}</div>
@@ -281,7 +281,7 @@ function addTypingIndicator() {
   div.className = 'message assistant';
   div.id = 'typingIndicator';
   div.innerHTML = `
-    <div class="message-avatar">🔱</div>
+    <div class="message-avatar"><img src="/static/images/pandit_icon.png" alt="AI Astrologer JI" class="pandit-avatar"></div>
     <div class="message-bubble">
       <div class="typing-indicator">
         <div class="typing-dot"></div>

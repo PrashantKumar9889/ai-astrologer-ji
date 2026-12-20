@@ -4,8 +4,31 @@ Supports streaming and standard completion with automatic model fallback.
 """
 import httpx
 import json
+import os
 from typing import AsyncGenerator, Optional
 from config import settings
+
+# Optional private LangSmith tracing (never exposed to website users)
+if settings.LANGSMITH_API_KEY:
+    os.environ.setdefault("LANGSMITH_TRACING", str(settings.LANGSMITH_TRACING).lower())
+    os.environ.setdefault("LANGCHAIN_TRACING_V2", str(settings.LANGSMITH_TRACING).lower())
+    os.environ.setdefault("LANGSMITH_API_KEY", settings.LANGSMITH_API_KEY.strip())
+    os.environ.setdefault("LANGCHAIN_API_KEY", settings.LANGSMITH_API_KEY.strip())
+    os.environ.setdefault("LANGSMITH_PROJECT", settings.LANGSMITH_PROJECT)
+    os.environ.setdefault("LANGCHAIN_PROJECT", settings.LANGSMITH_PROJECT)
+    if settings.LANGSMITH_ENDPOINT:
+        os.environ.setdefault("LANGSMITH_ENDPOINT", settings.LANGSMITH_ENDPOINT.strip())
+        os.environ.setdefault("LANGCHAIN_ENDPOINT", settings.LANGSMITH_ENDPOINT.strip())
+    if settings.LANGSMITH_WORKSPACE_ID:
+        os.environ.setdefault("LANGSMITH_WORKSPACE_ID", settings.LANGSMITH_WORKSPACE_ID.strip())
+
+try:
+    from langsmith import traceable
+except ImportError:
+    def traceable(*args, **kwargs):
+        def decorator(fn):
+            return fn
+        return decorator
 
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
@@ -40,6 +63,7 @@ class LLMService:
             "X-Title": "JyotishAI",
         }
     
+    @traceable(run_type="llm", name="ai_astrologer_ji_chat")
     async def chat_completion(
         self,
         messages: list[dict],

@@ -17,6 +17,13 @@ class Settings(BaseSettings):
     OPENROUTER_API_KEY: str = ""
     LLM_MODEL: str = "google/gemma-4-26b-a4b-it:free"
 
+    # Private Observability (LangSmith — never exposed to website users)
+    LANGSMITH_TRACING: bool = False
+    LANGSMITH_API_KEY: str = ""
+    LANGSMITH_PROJECT: str = "ai-astrologer-ji"
+    LANGSMITH_ENDPOINT: str = "https://api.smith.langchain.com"
+    LANGSMITH_WORKSPACE_ID: str = ""
+
     # JWT
     SECRET_KEY: str = ""
     ALGORITHM: str = "HS256"

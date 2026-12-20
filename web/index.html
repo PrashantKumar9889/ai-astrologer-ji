@@ -18,10 +18,21 @@
   <meta property="og:url" content="https://aiastrologerji.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Astrologer JI">
+  <meta property="og:image" content="https://aiastrologerji.com/static/images/icon-512.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="AI Astrologer JI - Free Vedic Astrology AI Chat">
   <meta name="twitter:description"
     content="Free unlimited AI Vedic astrologer for Kundli, Dasha, Numerology, and daily Panchang in Hindi & English.">
+  <meta name="twitter:image" content="https://aiastrologerji.com/static/images/icon-512.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "AI Astrologer JI",
+    "alternateName": ["AIAstrologerJI", "aiastrologerji.com"],
+    "url": "https://aiastrologerji.com/"
+  }
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,16 +49,20 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="/static/css/style.css?v=3">
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔱</text></svg>">
+  <link rel="stylesheet" href="/static/css/style.css?v=8">
+  <link rel="shortcut icon" href="/favicon.ico?v=7">
+  <link rel="icon" type="image/png" sizes="48x48" href="/static/images/favicon-48.png?v=7">
+  <link rel="icon" type="image/png" sizes="96x96" href="/static/images/favicon-96.png?v=7">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/images/icon-192.png?v=7">
+  <link rel="apple-touch-icon" href="/static/images/icon-192.png?v=7">
+  <link rel="manifest" href="/manifest.json">
 </head>
 
 <body>
   <!-- Navbar -->
   <nav class="navbar">
     <a href="/" class="navbar-brand">
-      <div class="navbar-logo">🔱</div>
+      <div class="navbar-logo"><img src="/static/images/pandit_icon.png" alt="AI Astrologer JI" class="pandit-avatar"></div>
       <div>
         <span class="navbar-title">AI Astrologer JI</span>
         <span class="navbar-tagline devanagari">ज्योतिष + AI</span>
@@ -71,7 +86,7 @@
   <section class="hero">
     <div class="hero-mandala"></div>
     <div style="position:relative;z-index:2;">
-      <span class="hero-om">ॐ</span>
+      <img src="/static/images/pandit_icon.png" alt="AI Astrologer JI" style="width:92px;height:92px;border-radius:50%;margin:0 auto 16px;display:block;box-shadow:0 0 32px rgba(255,165,0,0.45);border:2px solid rgba(255,215,0,0.5);">
       <h1 class="hero-title" id="heroTitle">AI Astrologer JI</h1>
       <p class="hero-subtitle-hi" id="heroSubtitle">आपका व्यक्तिगत AI ज्योतिष सलाहकार</p>
       <p class="hero-desc" id="heroDesc">
@@ -91,7 +106,7 @@
 
   <!-- Daily Panchang -->
   <section class="section" id="panchang">
-    <div class="divider">🌸</div>
+    <div class="divider"><span class="astro-symbol">🌸</span></div>
     <h2 class="section-title" id="panchangTitle">Today's Panchang</h2>
     <p class="section-subtitle devanagari" id="panchangSub">आज का पंचांग</p>
     <div class="glass-card gold-border" style="padding:32px;" id="panchangCard">
@@ -106,7 +121,7 @@
 
   <!-- Features Section -->
   <section class="section fade-in">
-    <div class="divider">✨</div>
+    <div class="divider"><span class="astro-symbol">✨</span></div>
     <h2 class="section-title">Divine Features</h2>
     <p class="section-subtitle">Everything you need for your cosmic journey</p>
     <div class="features-grid">
@@ -117,7 +132,7 @@
           Dasha using PyEphem or optional Swiss Ephemeris.</p>
       </a>
       <a href="/kundli-app" class="feature-card glass-card gold-border" style="text-decoration:none;display:block;">
-        <span class="feature-icon">🤖</span>
+        <img src="/static/images/pandit_icon.png" alt="AI Astrologer JI" style="width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:block;border:2px solid rgba(255,215,0,0.5);box-shadow:0 0 18px rgba(255,165,0,0.4);">
         <h3 class="feature-title">AI Astrologer JI</h3>
         <p class="feature-desc">Chat with AI Astrologer JI who understands your Kundli and Numerology. Ask anything —
           career, love, health, remedies. Available in Hindi & English.</p>
@@ -151,26 +166,26 @@
 
   <!-- How It Works -->
   <section class="section fade-in">
-    <div class="divider">🔱</div>
+    <div class="divider"><img src="/static/images/pandit_icon.png" alt="AI Astrologer JI" class="pandit-badge-icon"></div>
     <h2 class="section-title">How It Works</h2>
     <p class="section-subtitle">Three simple steps to cosmic wisdom</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;text-align:center;">
       <div class="glass-card" style="padding:32px;">
-        <div style="font-size:48px;margin-bottom:16px;">📋</div>
+        <div class="step-icon" style="font-size:48px;margin-bottom:16px;">📋</div>
         <div style="font-family:var(--font-heading);color:var(--gold);font-size:36px;margin-bottom:8px;">01</div>
         <h3 style="color:var(--gold-light);margin-bottom:8px;font-size:16px;">Enter Birth Details</h3>
         <p style="color:var(--text-muted);font-size:13px;">Provide your name, birth date, time, and place to generate
           your precise Vedic chart.</p>
       </div>
       <div class="glass-card" style="padding:32px;">
-        <div style="font-size:48px;margin-bottom:16px;">🌟</div>
+        <div class="step-icon" style="font-size:48px;margin-bottom:16px;">🌟</div>
         <div style="font-family:var(--font-heading);color:var(--gold);font-size:36px;margin-bottom:8px;">02</div>
         <h3 style="color:var(--gold-light);margin-bottom:8px;font-size:16px;">Get Your Reading</h3>
         <p style="color:var(--text-muted);font-size:13px;">Our engine calculates your Kundli using PyEphem (or optional
           Swiss Ephemeris) with Lahiri Ayanamsa.</p>
       </div>
       <div class="glass-card" style="padding:32px;">
-        <div style="font-size:48px;margin-bottom:16px;">💬</div>
+        <div class="step-icon" style="font-size:48px;margin-bottom:16px;">💬</div>
         <div style="font-family:var(--font-heading);color:var(--gold);font-size:36px;margin-bottom:8px;">03</div>
         <h3 style="color:var(--gold-light);margin-bottom:8px;font-size:16px;">Talk to AI Astrologer JI</h3>
         <p style="color:var(--text-muted);font-size:13px;">Chat with AI Astrologer JI who knows your chart. Ask about
@@ -181,9 +196,9 @@
 
   <!-- Freemium Info -->
   <section class="section fade-in">
-    <div class="divider">💛</div>
+    <div class="divider"><span class="astro-symbol">💛</span></div>
     <div class="glass-card gold-border" style="padding:48px 32px;text-align:center;max-width:700px;margin:0 auto;">
-      <div style="font-size:48px;margin-bottom:16px;">🪐</div>
+      <div class="step-icon" style="font-size:48px;margin-bottom:16px;">🪐</div>
       <h2
         style="font-family:var(--font-heading);font-size:28px;background:var(--gold-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;">
         Free & Unlimited by Default</h2>
@@ -215,7 +230,7 @@
 
   <!-- Footer -->
   <footer class="footer">
-    <span class="om">🔱</span>
+    <span class="om"><img src="/static/images/pandit_icon.png" alt="AI Astrologer JI" class="pandit-badge-icon" style="width:42px;height:42px;"></span>
     <p class="devanagari" style="margin-bottom:8px;color:var(--saffron-light);">सर्वे भवन्तु सुखिनः · सर्वे सन्तु
       निरामयाः</p>
     <p>AI Astrologer JI · Vedic Astrology & Numerology · Made with 🙏 in India</p>
@@ -227,7 +242,7 @@
     <div class="modal-card glass-card gold-border">
       <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
       <div style="text-align:center;margin-bottom:24px;">
-        <div style="font-size:40px;margin-bottom:12px;">🔱</div>
+        <div style="margin-bottom:12px;"><img src="/static/images/pandit_icon.png" alt="AI Astrologer JI" class="pandit-badge-icon" style="width:48px;height:48px;"></div>
         <h2
           style="font-family:var(--font-heading);background:var(--gold-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
           Welcome Back</h2>

@@ -69,6 +69,14 @@ if os.path.exists(web_dir):
     async def serve_sitemap():
         return FileResponse(os.path.join(web_dir, "sitemap.xml"), media_type="application/xml")
 
+    @app.get("/favicon.ico", include_in_schema=False)
+    async def serve_favicon():
+        return FileResponse(os.path.join(web_dir, "favicon.ico"), media_type="image/x-icon")
+
+    @app.get("/manifest.json", include_in_schema=False)
+    async def serve_manifest():
+        return FileResponse(os.path.join(web_dir, "manifest.json"), media_type="application/manifest+json")
+
 
 @app.get("/api/v1/health")
 async def health_check():

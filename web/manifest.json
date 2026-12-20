@@ -1,0 +1,21 @@
+﻿{
+  "name": "AI Astrologer JI",
+  "short_name": "AI Astrologer JI",
+  "description": "Free unlimited Vedic astrology, Kundli, Numerology, and daily Panchang AI chat in Hindi & English.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d051a",
+  "theme_color": "#0d051a",
+  "icons": [
+    {
+      "src": "/static/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
