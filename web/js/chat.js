@@ -62,13 +62,20 @@ function loadSavedContext() {
 function renderQuickQuestions() {
   const qs = chatLanguage === 'hi' ? QUICK_QUESTIONS_HI : QUICK_QUESTIONS_EN;
   const container = document.getElementById('quickQuestions');
-  if (!container) return;
-  container.innerHTML = qs.map(q => `
-    <button class="btn btn-ghost" style="text-align:left;padding:6px 10px;font-size:12px;border-radius:8px;justify-content:flex-start;" 
-      onclick="askQuestion('${q.replace(/'/g, "\\'")}')">
-      ${q}
-    </button>
-  `).join('');
+  if (container) {
+    container.innerHTML = qs.map(q => `
+      <button class="btn btn-ghost" style="text-align:left;padding:6px 10px;font-size:12px;border-radius:8px;justify-content:flex-start;" 
+        onclick="askQuestion('${q.replace(/'/g, "\\'")}')">
+        ${q}
+      </button>
+    `).join('');
+  }
+  const mobileContainer = document.getElementById('mobileQuickChips');
+  if (mobileContainer) {
+    mobileContainer.innerHTML = qs.map(q => `
+      <button class="quick-chip" onclick="askQuestion('${q.replace(/'/g, "\\'")}')">${q}</button>
+    `).join('');
+  }
 }
 
 function askQuestion(q) {

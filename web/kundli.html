@@ -1,11 +1,14 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Astrologer JI - Vedic Kundli Generator</title>
-  <meta name="description" content="Generate your complete Vedic Kundli birth chart with planetary positions, Nakshatra, Dasha, and Numerology report.">
-  <link rel="stylesheet" href="/static/css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d051a">
+  <title>AI Astrologer JI - Enter Birth Details</title>
+  <meta name="description" content="Enter your date, time, and place of birth to talk to AI Astrologer JI with your personalized Vedic Kundli, Dasha, and Numerology report.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aiastrologerji.com/kundli-app">
+  <link rel="stylesheet" href="/static/css/style.css?v=3">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔱</text></svg>">
 </head>
 <body>
@@ -20,8 +23,8 @@
     </a>
     <ul class="navbar-nav">
       <li><a href="/" class="nav-link">Home</a></li>
-      <li><a href="/kundli-app" class="nav-link active">Kundli</a></li>
-      <li><a href="/chat-app" class="nav-link">AI Chat</a></li>
+      <li><a href="/kundli-app" class="nav-link active">Birth Details</a></li>
+      <li><a href="/chat-app" class="nav-link">AI Astrologer JI</a></li>
     </ul>
     <div style="display:flex;gap:8px;align-items:center;">
       <div class="lang-toggle">
@@ -31,13 +34,13 @@
     </div>
   </nav>
 
-  <div style="padding-top:72px;max-width:1100px;margin:0 auto;padding-left:20px;padding-right:20px;position:relative;z-index:1;">
+  <div class="page-wrap" style="padding-top:72px;max-width:1100px;margin:0 auto;padding-left:20px;padding-right:20px;position:relative;z-index:1;">
     
     <!-- Page Header -->
-    <div style="text-align:center;padding:48px 0 32px;">
-      <span style="font-size:48px;">🌐</span>
-      <h1 class="section-title" style="margin-top:12px;" id="pageTitle">Vedic Kundli Generator</h1>
-      <p class="section-subtitle devanagari" id="pageSubtitle">जन्म कुंडली · नक्षत्र · दशा · अंकशास्त्र</p>
+    <div style="text-align:center;padding:28px 0 24px;">
+      <span style="font-size:44px;">🔱</span>
+      <h1 class="section-title" style="margin-top:10px;" id="pageTitle">Talk to AI Astrologer JI</h1>
+      <p class="section-subtitle devanagari" id="pageSubtitle" style="margin-bottom:12px;">अपना जन्म विवरण भरें · कुंडली · अंकशास्त्र</p>
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:32px;" id="mainGrid">
@@ -107,7 +110,7 @@
 
           <button class="btn btn-gold" style="width:100%;justify-content:center;padding:14px;" 
             onclick="generateReport()" id="generateBtn">
-            🌟 Generate Reading
+            💬 Talk to AI Astrologer JI
           </button>
           
           <div style="text-align:center;margin-top:16px;">
@@ -140,7 +143,7 @@
           <div style="font-size:80px;margin-bottom:16px;opacity:0.5;animation:rotate-slow 30s linear infinite;display:inline-block;">🌐</div>
           <h3 style="font-family:var(--font-heading);color:var(--gold);margin-bottom:12px;">Your Cosmic Blueprint</h3>
           <p style="color:var(--text-muted);line-height:1.7;">
-            Fill in your birth details and click <strong style="color:var(--gold-light);">Generate Reading</strong> to see your complete Vedic Kundli, Nakshatra, Dasha, and Numerology report.
+            Fill in your birth details and tap <strong style="color:var(--gold-light);">Talk to AI Astrologer JI</strong> to see your Vedic Kundli, Dasha, Numerology, and start chatting.
           </p>
         </div>
       </div>
@@ -152,7 +155,29 @@
   <!-- Toast -->
   <div class="toast" id="toast"></div>
 
-  <script src="/static/js/app.js"></script>
-  <script src="/static/js/kundli.js"></script>
+  <script src="/static/js/app.js?v=3"></script>
+  <script src="/static/js/kundli.js?v=3"></script>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="/" class="mobile-nav-item">
+      <span class="mobile-nav-pill">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+      </span>
+      <span>Home</span>
+    </a>
+    <a href="/kundli-app" class="mobile-nav-item active">
+      <span class="mobile-nav-pill">
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/><path d="M19 3v4M21 5h-4"/></svg>
+      </span>
+      <span>Details</span>
+    </a>
+    <a href="/chat-app" class="mobile-nav-item">
+      <span class="mobile-nav-pill">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </span>
+      <span>Chat</span>
+    </a>
+  </nav>
 </body>
 </html>

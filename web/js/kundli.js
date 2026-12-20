@@ -17,12 +17,12 @@ function setKundliLang(lang) {
 function updateFormLabels() {
   const isHi = kundliLanguage === 'hi';
   const el = (id) => document.getElementById(id);
-  if (el('pageTitle')) el('pageTitle').textContent = isHi ? 'वैदिक कुंडली जनरेटर' : 'Vedic Kundli Generator';
+  if (el('pageTitle')) el('pageTitle').textContent = isHi ? 'AI एस्ट्रोलॉजर जी से बात करें' : 'Talk to AI Astrologer JI';
   if (el('nameLbl')) el('nameLbl').textContent = isHi ? 'पूरा नाम' : 'Full Name';
   if (el('dateLbl')) el('dateLbl').textContent = isHi ? 'जन्म तिथि' : 'Birth Date';
   if (el('timeLbl')) el('timeLbl').textContent = isHi ? 'जन्म समय' : 'Birth Time';
   if (el('placeLbl')) el('placeLbl').textContent = isHi ? 'जन्म स्थान' : 'Birth City / Place';
-  if (el('generateBtn')) el('generateBtn').textContent = isHi ? '🌟 रिपोर्ट बनाएं' : '🌟 Generate Reading';
+  if (el('generateBtn')) el('generateBtn').textContent = isHi ? '💬 AI एस्ट्रोलॉजर जी से बात करें' : '💬 Talk to AI Astrologer JI';
 }
 
 function switchTab(tab) {
@@ -99,7 +99,7 @@ async function generateReport() {
       if (isNaN(lat) || isNaN(lon)) {
         showToast('Please select a city from suggestions or enter coordinates', 'error');
         btn.disabled = false;
-        btn.textContent = kundliLanguage === 'hi' ? '🌟 रिपोर्ट बनाएं' : '🌟 Generate Reading';
+        btn.textContent = kundliLanguage === 'hi' ? '💬 AI एस्ट्रोलॉजर जी से बात करें' : '💬 Talk to AI Astrologer JI';
         return;
       }
       
@@ -139,13 +139,20 @@ async function generateReport() {
     showToast('Error: ' + e.message, 'error');
   } finally {
     btn.disabled = false;
-    btn.textContent = kundliLanguage === 'hi' ? '🌟 रिपोर्ट बनाएं' : '🌟 Generate Reading';
+    btn.textContent = kundliLanguage === 'hi' ? '💬 AI एस्ट्रोलॉजर जी से बात करें' : '💬 Talk to AI Astrologer JI';
   }
 }
 
 function renderResults(results) {
   const panel = document.getElementById('resultsPanel');
-  let html = '';
+  const ctaLabel = kundliLanguage === 'hi' ? '💬 AI एस्ट्रोलॉजर जी से बात करें →' : '💬 Talk to AI Astrologer JI →';
+  let html = `
+    <div style="margin-bottom:16px;text-align:center;">
+      <a href="/chat-app" class="btn btn-gold" style="width:100%;justify-content:center;padding:14px;font-size:15px;">
+        ${ctaLabel}
+      </a>
+    </div>
+  `;
   
   if (results.kundli) {
     html += renderKundli(results.kundli);
@@ -156,13 +163,16 @@ function renderResults(results) {
   
   html += `
     <div style="margin-top:16px;text-align:center;">
-      <a href="/chat-app" class="btn btn-gold">
-        💬 ${kundliLanguage === 'hi' ? 'AI एस्ट्रोलॉजर जी से बात करें →' : 'Talk to AI Astrologer JI →'}
+      <a href="/chat-app" class="btn btn-gold" style="width:100%;justify-content:center;padding:14px;font-size:15px;">
+        ${ctaLabel}
       </a>
     </div>
   `;
   
   panel.innerHTML = html;
+  if (window.innerWidth <= 768) {
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
 
 function renderKundli(data) {

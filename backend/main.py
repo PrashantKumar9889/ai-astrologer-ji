@@ -61,6 +61,14 @@ if os.path.exists(web_dir):
     async def serve_kundli():
         return FileResponse(os.path.join(web_dir, "kundli.html"))
 
+    @app.get("/robots.txt", include_in_schema=False)
+    async def serve_robots():
+        return FileResponse(os.path.join(web_dir, "robots.txt"), media_type="text/plain")
+
+    @app.get("/sitemap.xml", include_in_schema=False)
+    async def serve_sitemap():
+        return FileResponse(os.path.join(web_dir, "sitemap.xml"), media_type="application/xml")
+
 
 @app.get("/api/v1/health")
 async def health_check():
